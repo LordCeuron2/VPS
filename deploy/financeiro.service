@@ -1,0 +1,19 @@
+[Unit]
+Description=CeuronFinance Flask App
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/financeiro
+Environment="PATH=/var/www/financeiro/venv/bin"
+Environment="DATABASE_URL=postgresql://..."
+Environment="MASTER_USER=lordceuron@gmail.com"
+Environment="MASTER_PASS=Novavida@2"
+Environment="PORT=8765"
+ExecStart=/var/www/financeiro/venv/bin/gunicorn -c /var/www/financeiro/deploy/gunicorn.conf.py app:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
